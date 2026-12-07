@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NMAT Practice Mocks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <button class="brand" id="goHome" aria-label="Home">NMAT Practice Mocks</button>
+    <nav><button class="lnk" id="goHist">My progress</button></nav>
+  </div>
+</header>
+
+<main id="v-home" class="view">
+  <section class="hero wrap">
+    <div class="heroTxt">
+      <h1>15 full-length adaptive mocks</h1>
+      <p class="lede">Built on the NMAT pattern: Language Skills, Logical Reasoning and Quantitative Skills, 36 questions each, separate timers (28, 40 and 52 minutes), five options, no going back and no negative marking. Questions get harder or easier with your answers. No question repeats across the 15 mocks.</p>
+      <p class="fine">Every question is original practice material with a worked solution and an explanation of why each wrong option tempts. Scores are estimates on the 36–360 scale. Independent practice tool, not affiliated with GMAC.</p>
+    </div>
+    <div class="heroStats" id="heroStats"></div>
+  </section>
+  <div id="resume" class="wrap"></div>
+  <section class="wrap">
+    <h2 class="sh">Choose a mock</h2>
+    <div class="grid" id="mockGrid"></div>
+  </section>
+</main>
+
+<main id="v-setup" class="view" hidden>
+  <div class="wrap narrow">
+    <h1 id="setTitle"></h1>
+    <div class="card">
+      <h3>Test format</h3>
+      <div class="choice" id="modeChoice"></div>
+      <h3>Section order <span class="fine">(NMAT lets you choose)</span></h3>
+      <div class="choice cols" id="orderChoice"></div>
+      <h3>Difficulty</h3>
+      <div class="choice">
+        <label><input type="radio" name="lvl" value="real" checked> Real: starts at medium and adapts like the NMAT</label>
+        <label><input type="radio" name="lvl" value="tough"> Tough: one level harder all the way through</label>
+      </div>
+      <h3>Answer confirmation</h3>
+      <div class="choice"><label><input type="checkbox" id="confirmOn" checked> Ask me to confirm each answer before moving on (as in the real exam)</label></div>
+    </div>
+    <div class="card rules">
+      <h3>Rules for this test</h3>
+      <ul>
+        <li>Each section has its own timer; unused time does not carry over.</li>
+        <li>You must pick an answer to move on, and you cannot go back to a question.</li>
+        <li>No negative marking: never leave a question unanswered when time is short.</li>
+        <li>Questions adapt: the first ten of each section matter most.</li>
+        <li>Work on paper; no calculator, as in the exam.</li>
+      </ul>
+    </div>
+    <div class="row"><button class="btn ghost" id="setBack">Back</button><button class="btn" id="setGo">Start test</button></div>
+  </div>
+</main>
+
+<div id="v-test" class="view exam" hidden>
+  <div class="xhead">
+    <div class="xin">
+      <div><div class="xtitle" id="xTitle"></div><div class="xsub" id="xSec"></div></div>
+      <div class="xtime"><span class="fine">Time remaining</span><b id="xClock">00:00</b></div>
+    </div>
+  </div>
+  <div class="xbar"><div class="xin"><span id="xNum"></span><span class="fine" id="xPace"></span></div><div class="xprog"><i id="xProg"></i></div></div>
+  <div class="xbody" id="xBody">
+    <aside class="xpass" id="xPass" hidden></aside>
+    <section class="xq">
+      <div class="xstem" id="xStem"></div>
+      <div class="xopts" id="xOpts" role="radiogroup" aria-label="Answer options"></div>
+    </section>
+  </div>
+  <div class="xfoot"><div class="xin"><button class="btn ghost sm" id="xEnd">End section</button><button class="btn" id="xNext" disabled>Next ›</button></div></div>
+  <div class="modal" id="mConfirm" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mcT"><h3 id="mcT">Confirm your answer</h3><p id="mcP"></p><div class="row"><button class="btn ghost" id="mcNo">No, go back</button><button class="btn" id="mcYes">Yes, confirm</button></div></div></div>
+  <div class="modal" id="mEnd" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="meT"><h3 id="meT">End this section?</h3><p id="meP"></p><div class="row"><button class="btn ghost" id="meNo">Keep working</button><button class="btn danger" id="meYes">End section</button></div></div></div>
+</div>
+
+<main id="v-break" class="view" hidden>
+  <div class="wrap narrow"><div class="card center"><h2 id="bT"></h2><p id="bP"></p><button class="btn" id="bGo">Start next section</button></div></div>
+</main>
+
+<main id="v-gen" class="view" hidden><div class="wrap narrow"><div class="card center"><h2>Preparing your mock…</h2><p class="fine">Building the adaptive question pools.</p></div></div></main>
+
+<main id="v-report" class="view" hidden><div class="wrap" id="report"></div></main>
+<main id="v-hist" class="view" hidden><div class="wrap" id="hist"></div></main>
+
+<script src="js/core.js"></script>
+<script src="js/quant.js"></script>
+<script src="js/lr.js"></script>
+<script src="js/cr.js"></script>
+<script src="js/ls.js"></script>
+<script src="js/rc1.js"></script>
+<script src="js/rc2.js"></script>
+<script src="js/lsbank.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
